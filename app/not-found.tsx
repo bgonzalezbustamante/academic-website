@@ -29,6 +29,8 @@ export default function NotFound() {
         </div>
 
         <div className="not-found-illustration">
+          {/* Every page carries this component, and React preloads any image
+              in it that is not lazy, so keep loading="lazy". */}
           <img
             src={illustration.src}
             srcSet={illustration.srcSet}
@@ -36,7 +38,7 @@ export default function NotFound() {
             width={illustration.width}
             height={illustration.height}
             alt="Penguin reading beside a stack of books"
-            fetchPriority="high"
+            loading="lazy"
             decoding="async"
           />
         </div>
