@@ -15,6 +15,24 @@ export type ReleaseNote = {
 
 export const releases: ReleaseNote[] = [
   {
+    version: 'v6.1.2',
+    codename: 'Distant Crown',
+    status: 'In development',
+    releasedOn: 'In development',
+    comparison: 'Patch release in preparation',
+    summary:
+      'Distant Crown makes every page lighter and applies security updates.',
+    sections: [
+      {
+        title: 'Small refinements',
+        items: [
+          'Made every page lighter to load.',
+          'Applied security and maintenance updates.',
+        ],
+      },
+    ],
+  },
+  {
     version: 'v6.1.1',
     codename: 'Verdant Quartz',
     status: 'Current release',

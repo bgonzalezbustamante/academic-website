@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased — v6.1.2 "Distant Crown"
+
+Distant Crown is a patch release in development. The website continues to identify v6.1.1 "Verdant Quartz" as its current release until then.
+
 ## v6.1.1 "Verdant Quartz" (23 Nov 2026)
 
 Verdant Quartz is a patch release. It redirects the historical document validation pages to the public document verifier and applies routine dependency updates; no security advisory affected the previous release.
