@@ -17,9 +17,9 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.2',
     codename: 'Distant Crown',
-    status: 'In development',
-    releasedOn: 'In development',
-    comparison: 'Patch release in preparation',
+    status: 'Current release',
+    releasedOn: '22 Dec 2026',
+    comparison: 'Second v6.1 patch release',
     summary:
       'Distant Crown makes every page lighter and applies security updates.',
     sections: [
@@ -35,7 +35,7 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.1',
     codename: 'Verdant Quartz',
-    status: 'Current release',
+    status: 'Previous release',
     releasedOn: '23 Nov 2026',
     comparison: 'First v6.1 patch release',
     summary:
@@ -53,7 +53,6 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.0',
     codename: 'Jade Prairie',
-    status: 'Previous release',
     releasedOn: '4 Nov 2026',
     comparison: 'First minor v6 release',
     summary:

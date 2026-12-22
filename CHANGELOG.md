@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## Unreleased — v6.1.2 "Distant Crown"
+## v6.1.2 "Distant Crown" (22 Dec 2026)
 
-Distant Crown is a patch release in development. The website continues to identify v6.1.1 "Verdant Quartz" as its current release until then.
+Distant Crown is a patch release. It updates Next.js past the advisories of 15 Dec 2026, clears every `npm audit` finding and makes every page lighter by dropping the Supabase library from the footer.
 
 ### Security and dependencies
 
