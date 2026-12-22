@@ -16,9 +16,10 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "precheck": "npm run assets:build",
-    "check": "npm run lint && npm run typecheck && npm run check:calendar-footer && npm run check:site-indexing",
+    "check": "npm run lint && npm run typecheck && npm run check:calendar-footer && npm run check:site-indexing && npm run check:weekly-timeline",
     "check:calendar-footer": "node scripts/check-calendar-footer.mjs",
     "check:site-indexing": "node scripts/check-site-indexing.mjs",
+    "check:weekly-timeline": "node scripts/check-weekly-timeline.mjs",
     "audit:calendar-footer": "node scripts/audit-calendar-footer.mjs",
     "check:public-contract": "node --env-file=.env.local scripts/check-public-contract.mjs"
   },

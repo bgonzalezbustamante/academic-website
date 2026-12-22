@@ -290,7 +290,7 @@ export function yearsForWorkAnalyticsWindow(
   pastWeeks = 4,
   futureWeeks = 4
 ) {
-  const latestApiYear = now.getUTCFullYear()
+  const latestApiYear = Number(isoDateInTimeZone(now, timeZone).slice(0, 4))
 
   return yearsForTimelineWindow(
     now,
@@ -342,6 +342,21 @@ export function buildTimelineWeeks({
       days: weekDays,
     }
   })
+}
+
+export function describeDay(
+  day: Pick<
+    TimelineDay,
+    'weekday' | 'isFuture' | 'specialLabel' | 'workLabel' | 'coffeeLabel'
+  >
+) {
+  const state =
+    day.specialLabel ??
+    (day.isFuture
+      ? 'Upcoming'
+      : `${day.workLabel} work, ${day.coffeeLabel} coffees`)
+
+  return `${day.weekday}: ${state}`
 }
 
 export function formatDisplayDate(value: string) {
