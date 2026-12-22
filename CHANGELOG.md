@@ -4,6 +4,19 @@
 
 Distant Crown is a patch release in development. The website continues to identify v6.1.1 "Verdant Quartz" as its current release until then.
 
+### Security and dependencies
+
+- Updated `next` and `eslint-config-next` from 16.4.6 to 16.5.3, pinned exactly. Eight Next.js advisories published on 15 Dec 2026 affect versions up to 16.5.1. By their stated conditions only GHSA-ccxq-p9j9-rxm5 applies to this site: `next/font/google` with Turbopack trusted compromised certificate authorities when downloading fonts at build time. The others need Server Actions, route handlers, a proxy, a custom `distDir`, attacker-supplied images or links built from visitor input, none of which this site has.
+- Updated `sharp` to 0.35.6, `@supabase/supabase-js` to 2.121.0, `@types/react` to 19.3.4 and `@types/node` to 22.20.8, and applied `npm audit fix` to the lockfile (development-only `cross-spawn`, `minimatch` and `semver`). `npm audit` now reports 0 vulnerabilities, development dependencies included. Covers Dependabot PRs #31 and #32.
+
+### Performance
+
+- The Catholic Calendar footer now reads its public settings with a plain `fetch` request instead of the Supabase library, which was loaded on every page for that single call. The payload checks, the five-minute refresh and the fallback are unchanged. The environment checks moved to `lib/supabase/env.ts`, which has no library import.
+
+### Documentation
+
+- `ARCHITECTURE.md` now names the installed Catholic Calendar version (0.1.0-beta.2) and describes the footer's request.
+
 ## v6.1.1 "Verdant Quartz" (23 Nov 2026)
 
 Verdant Quartz is a patch release. It redirects the historical document validation pages to the public document verifier and applies routine dependency updates; no security advisory affected the previous release.
