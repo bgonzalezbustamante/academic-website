@@ -12,10 +12,10 @@ export const POPULATION_SETTINGS = {
   showProgress: true,
 } as const
 
-export const POPULATION_END_YEAR = 2026
+export const POPULATION_END_YEAR = 2027
 
 export const POPULATION_TARGETS = {
-  publications: 66,
+  publications: 68,
   projects: 16,
   conferences: 139,
   teaching: 51,

@@ -4,7 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 
 import PageHomeLink from '@/components/page-home-link'
 import PenguinSprite from '@/components/weekly-timeline/penguin-sprite'
-import { formatDisplayDate, formatMinutes } from '@/lib/weekly-timeline/timeline'
+import {
+  describeDay,
+  formatDisplayDate,
+  formatMinutes,
+} from '@/lib/weekly-timeline/timeline'
 import type { TimelineWeek } from '@/types/weekly-timeline'
 
 function compactDate(value: string) {
@@ -268,6 +272,7 @@ export default function WeeklyPenguinTimeline({
         </nav>
         <div
           className="week-pagination-secondary"
+          role="group"
           aria-label="Weekly timeline shortcuts"
         >
           <div className="week-pagination-secondary-group">
@@ -326,7 +331,12 @@ export default function WeeklyPenguinTimeline({
         {isCurrentWeek ? <span>Current week</span> : null}
       </div>
 
-      <div className="timeline-scroll" tabIndex={0}>
+      <div
+        className="timeline-scroll"
+        role="region"
+        tabIndex={0}
+        aria-label="Seven-day timeline"
+      >
         <ol className="weekly-timeline">
           {selectedDays.map((day) => {
             const specialText = day.specialLabel
@@ -350,13 +360,19 @@ export default function WeeklyPenguinTimeline({
                   {day.isToday ? <span className="today-chip">Today</span> : null}
                 </div>
 
-                <div className="metric-row" aria-label="Daily indicators">
+                <div
+                  className="metric-row"
+                  role="group"
+                  aria-label="Daily indicators"
+                >
                   <span className="metric-chip work-chip">
                     <span aria-hidden="true">◷</span>
+                    <span className="sr-only">Work </span>
                     {day.isFuture ? '—' : day.workLabel}
                   </span>
                   <span className="metric-chip coffee-chip">
                     <span aria-hidden="true">☕</span>
+                    <span className="sr-only">Coffee </span>
                     {day.isFuture ? '—' : day.coffeeLabel}
                   </span>
                 </div>
@@ -366,7 +382,7 @@ export default function WeeklyPenguinTimeline({
                     mode={day.mode}
                     workBucket={day.workBucket}
                     coffeeBucket={day.coffeeBucket}
-                    label={`${day.weekday}: ${specialText ?? `${day.workLabel}, ${day.coffeeLabel} coffees`}`}
+                    label={describeDay(day)}
                     isFuture={day.isFuture}
                   />
                 </div>
@@ -393,7 +409,11 @@ export default function WeeklyPenguinTimeline({
         </ol>
       </div>
 
-      <div className="timeline-legend" aria-label="Timeline legend">
+      <div
+        className="timeline-legend"
+        role="group"
+        aria-label="Timeline legend"
+      >
         <span><i className="legend-dot work-dot" /> Work</span>
         <span><i className="legend-dot coffee-dot" /> Coffee</span>
         <span><i className="legend-dot special-dot" /> Special state</span>

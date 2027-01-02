@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## Unreleased — v6.1.3 "Calm Orbit"
+
+Calm Orbit is a patch release. It ports three fixes to the Weekly timeline, stops every page from downloading the 404 illustration, paginates the Release Notes and applies the open dependency and security updates.
+
+### Weekly timeline
+
+- Ported three fixes from weekly-penguin-timeline v0.1.0-beta.6:
+  - an ordinary future day is now described as "Monday: Upcoming" instead of "Monday: 0h, 0 coffees", through a new `describeDay()` helper;
+  - the daily indicators say "Work" and "Coffee" to assistive technology, the day cards' scrolling area is a named region, and the indicators, shortcuts and legend have `role="group"`, so their labels are exposed. Nothing changes visually;
+  - the latest year requested from the Academic API follows the Europe/Amsterdam date instead of UTC. On 1 January, today's work and coffee were shown as zero from 00:00 to 01:00.
+- Added `npm run check:weekly-timeline`, which covers the day descriptions and the New Year rule, to `npm run check`.
+
+### Performance
+
+- Every page preloaded the 404 illustration (39 KB at 390 px wide, 70 KB at 1440 px) without showing it: Next.js includes the not-found page in every route, and React preloads any image in it that is not lazy. The illustration now uses `loading="lazy"`.
+
+### Release Notes
+
+- `/release-notes` now shows three releases per page, with `?page=2` addresses and Previous and Next links that work without JavaScript. Each page has its own title and canonical address. Invalid page numbers open the first page, and numbers past the end open the last one. The route is now rendered per request instead of cached for a day.
+
+### Population progress
+
+- Raised the publications intended to ingest from 66 to 68, and extended the yearly strips from 2026 to 2027.
+
+### Software Ecosystem
+
+- Unlisted the page: Home no longer links to `/software`, the sitemap leaves it out, and it asks search engines not to index it. The page still opens from its address, and `SOFTWARE_SETTINGS.listed` in `content/software.ts` lists it again.
+
+### Security and dependencies
+
+- Applied `npm audit fix` to the lockfile: `js-yaml` 4.4.1 (GHSA-2xrw-5p2q-h55j, high), `minimatch` 11.0.33 (GHSA-p9q2-3w37-w9wr and GHSA-69rp-mmxg-f33g, moderate) and `@isaacs/nonrecursive-glob-match` 1.1.15. All three are development-only. `npm audit` reports 0 vulnerabilities, development dependencies included.
+- Updated `react-simple-maps` from 5.0.5 to 5.1.0, pinned exactly; applies Dependabot PR #34. Version 5.1.0 also draws maps on the server, which took the HTML of `/conferences` from about 18 KB to 215 KB compressed, so `AcademicWorldMap` now draws the country outlines only in the browser, as before.
+- Updated `actions/setup-node` from 7.1.0 to 7.2.0 in the CI workflow, pinned by commit; applies Dependabot PR #35.
+- Updated `@bgonzalezbustamante/catholic-calendar` from 0.1.0-beta.2 to 0.2.0-beta.1, which adds Mary, Untier of Knots (28 September) as an optional memorial. The full 2000–2100 footer audit passes and the longest composition is still 85 characters. One footer fixture moved to 27 September 2031, because the new memorial shortens the countdown it used.
+
 ## v6.1.2 "Distant Crown" (22 Dec 2026)
 
 Distant Crown is a patch release. It updates Next.js past the advisories of 15 Dec 2026, clears every `npm audit` finding and makes every page lighter by dropping the Supabase library from the footer.

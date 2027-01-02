@@ -2989,6 +2989,15 @@ h4 {
   gap: 0.55rem;
 }
 
+.release-pagination {
+  margin-top: 1.5rem;
+}
+
+.publication-pagination-controls a {
+  text-decoration: none;
+}
+
+.publication-pagination-controls a,
 .publication-pagination-controls button {
   border: 1px solid var(--oxford-stone);
   border-radius: 999px;
@@ -3000,6 +3009,8 @@ h4 {
   cursor: pointer;
 }
 
+.publication-pagination-controls a:hover,
+.publication-pagination-controls a:focus-visible,
 .publication-pagination-controls button:hover:not(:disabled),
 .publication-pagination-controls button:focus-visible:not(:disabled) {
   border-color: rgba(254, 97, 90, 0.55);

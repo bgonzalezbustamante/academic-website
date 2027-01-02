@@ -2,7 +2,7 @@
 
 Next.js replacement for [bgonzalezbustamante.com](https://bgonzalezbustamante.com/) and continuation of the academic website maintained in [`academic-kickstart`](https://github.com/bgonzalezbustamante/academic-kickstart).
 
-Current release: **v6.1.2 "Distant Crown"** (22 Dec 2026), a patch release; previous release: **v6.1.1 "Verdant Quartz"** (23 Nov 2026). The website is deployed from validated `main` to [bgonzalezbustamante.com](https://bgonzalezbustamante.com/) via Netlify.
+Current release: **v6.1.2 "Distant Crown"** (22 Dec 2026), a patch release; previous release: **v6.1.1 "Verdant Quartz"** (23 Nov 2026). In development: **v6.1.3 "Calm Orbit"**; `package.json`, the footer and **Current release** stay at v6.1.2 until its approved release. The website is deployed from validated `main` to [bgonzalezbustamante.com](https://bgonzalezbustamante.com/) via Netlify.
 
 The pre-v6 Hugo/Wowchemy implementation was retired on 2 Nov 2026: `legacy-bgonzalezbustamante.netlify.app` now redirects every path permanently to the same path on this site, and the archived `academic-kickstart` repository keeps its source. Its detailed history is preserved in the [academic-kickstart CHANGELOG](https://github.com/bgonzalezbustamante/academic-kickstart/blob/master/CHANGELOG.md).
 
@@ -33,7 +33,7 @@ The public website provides:
 
 - a portrait-led academic homepage with current appointments, research interests, institutional links, DORA/CRediT research-practice information and public contact details;
 - an Academic trajectory page for selected education, faculty appointments, research positions, teaching positions and consultancy;
-- a Software Ecosystem catalogue of public tools and applications, with versions, development stages and relevant links;
+- a Software Ecosystem catalogue of public tools and applications, with versions, development stages and relevant links (currently unlisted);
 - a seven-day illustrated Weekly timeline, linked from the Home activity chart;
 - a Selected paintings gallery with nine reproduced works, source and rights credits, and links to other favourites that cannot be reproduced;
 - Publications with index filters (including Dataset), citation information, language indicators, public research links, detail pages and associated projects;
@@ -44,15 +44,16 @@ The public website provides:
 - Teaching with public course/supervision information, controlled teaching-role and academic-level tags, and cumulative indicators;
 - aggregate current-year work activity and homepage population-progress indicators;
 - dated Catholic Calendar highlights in the footer, linked to the standalone calendar and controlled by the public calendar settings;
-- public-facing Release Notes and a separate technical CHANGELOG.
+- public-facing Release Notes, three releases per page, and a separate technical CHANGELOG.
 
-The homepage population indicator tracks migration progress; it does not claim that all research records are complete. The Software, Timeline and Paintings pages are linked from Home rather than the primary navigation.
+The homepage population indicator tracks migration progress; it does not claim that all research records are complete. The Timeline and Paintings pages are linked from Home rather than the primary navigation; the Software page is unlisted for now.
 
 ## Manually maintained site metadata
 
-Five small TypeScript sources intentionally remain manual:
+Six small TypeScript sources intentionally remain manual:
 
 - `lib/site-population.ts` stores intended-ingestion totals, population periods and the `POPULATION_SETTINGS.showProgress` display switch. Set it to `false` to hide both the Home population card and the section-level progress strips without deleting the underlying targets.
+- `content/software.ts` holds `SOFTWARE_SETTINGS.listed`. While it is `false`, Home and the sitemap leave out `/software` and the page asks search engines not to index it; the page still opens from its address.
 - `content/trajectory.ts` stores selected education and professional positions shown on Academic trajectory; `order` resolves ties within a category.
 - `content/positions.ts` sets current academic positions, institutional links and their shared ordering in the Home profile and navbar. These can move to the Academic API later.
 - `content/site-carbon.ts` stores the current Website Carbon snapshot. Set `showInFooter: false` to suppress the public footer note while retaining the measurement data.

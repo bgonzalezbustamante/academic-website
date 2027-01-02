@@ -52,10 +52,15 @@ const FIXTURES = [
     purpose: 'Dashboard stress-test composition and maximum-width case',
   },
   {
-    date: '2026-09-16',
+    date: '2031-09-27',
     expected:
-      "St Michael's Lent · 13 days until Saints Michael, Gabriel and Raphael, Archangels",
-    purpose: 'long period-plus-countdown composition',
+      "St Michael's Lent · 2 days until Saints Michael, Gabriel and Raphael, Archangels",
+    purpose: 'longest period-plus-countdown composition',
+  },
+  {
+    date: '2027-09-28',
+    expected: "Mary, Untier of Knots · St Michael's Lent",
+    purpose: 'curated memorial added in package 0.2.0-beta.1',
   },
   {
     date: '2026-10-05',
