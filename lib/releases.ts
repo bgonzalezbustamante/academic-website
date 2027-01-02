@@ -17,8 +17,8 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.3',
     codename: 'Calm Orbit',
-    status: 'In development',
-    releasedOn: 'In development',
+    status: 'Current release',
+    releasedOn: '2 Jan 2027',
     comparison: 'Third v6.1 patch release',
     summary:
       'Calm Orbit splits the release notes into pages, makes every page lighter and describes the Weekly timeline better to screen readers.',
@@ -39,7 +39,7 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.2',
     codename: 'Distant Crown',
-    status: 'Current release',
+    status: 'Previous release',
     releasedOn: '22 Dec 2026',
     comparison: 'Second v6.1 patch release',
     summary:
@@ -57,7 +57,6 @@ export const releases: ReleaseNote[] = [
   {
     version: 'v6.1.1',
     codename: 'Verdant Quartz',
-    status: 'Previous release',
     releasedOn: '23 Nov 2026',
     comparison: 'First v6.1 patch release',
     summary:
