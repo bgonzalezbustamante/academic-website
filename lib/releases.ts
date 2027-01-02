@@ -15,6 +15,28 @@ export type ReleaseNote = {
 
 export const releases: ReleaseNote[] = [
   {
+    version: 'v6.1.3',
+    codename: 'Calm Orbit',
+    status: 'In development',
+    releasedOn: 'In development',
+    comparison: 'Third v6.1 patch release',
+    summary:
+      'Calm Orbit splits the release notes into pages, makes every page lighter and describes the Weekly timeline better to screen readers.',
+    sections: [
+      {
+        title: 'Small refinements',
+        items: [
+          'Split these release notes into pages.',
+          'Updated the population progress figures, which now include 2027.',
+          'Improved how the Weekly timeline is described to screen readers.',
+          'Stopped every page from loading an image it did not need.',
+          'Added Mary, Untier of Knots (28 September) to the calendar in the footer.',
+          'Applied security and maintenance updates.',
+        ],
+      },
+    ],
+  },
+  {
     version: 'v6.1.2',
     codename: 'Distant Crown',
     status: 'Current release',
