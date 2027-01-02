@@ -1,7 +1,7 @@
 'use client'
 
 import * as isoCountries from 'i18n-iso-countries'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 import type { ComponentProps } from 'react'
 import {
   ComposableMap,
@@ -45,6 +45,18 @@ type HoveredCountry = {
 }
 
 const WORLD_MAP = worldMap as unknown as GeographyData
+
+// The country outlines are drawn only in the browser: in the server's HTML
+// they would add about 200 KB to every page with a map.
+const subscribeToNothing = () => () => {}
+
+function useIsBrowser() {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false
+  )
+}
 
 // Keep the original World and TERGAP projections, with a closer Europe-only view.
 const MAP_PROJECTIONS: Record<
@@ -203,6 +215,7 @@ export default function AcademicWorldMap({
     useState<HoveredCountry | null>(null)
 
   const mapPalette = MAP_PALETTES[palette]
+  const isBrowser = useIsBrowser()
 
   function formatValue(value: number) {
     const label =
@@ -232,72 +245,74 @@ export default function AcademicWorldMap({
           height={mapHeight}
           aria-label={ariaLabel}
         >
-          <Geographies geography={geography}>
-            {({ geographies, projection }) =>
-              geographies.map((geo) => {
-                const iso3 = numericIdToIso3(geo.id)
-                const datum = iso3
-                  ? byIso3.get(iso3)
-                  : undefined
-                // Countries outside a regional view stay out of the tab order.
-                const focusable =
-                  Boolean(datum) &&
-                  !compact &&
-                  isGeographyInView(
-                    geo.geometry,
-                    projection,
-                    800,
-                    mapHeight
+          {isBrowser && (
+            <Geographies geography={geography}>
+              {({ geographies, projection }) =>
+                geographies.map((geo) => {
+                  const iso3 = numericIdToIso3(geo.id)
+                  const datum = iso3
+                    ? byIso3.get(iso3)
+                    : undefined
+                  // Countries outside a regional view stay out of the tab order.
+                  const focusable =
+                    Boolean(datum) &&
+                    !compact &&
+                    isGeographyInView(
+                      geo.geometry,
+                      projection,
+                      800,
+                      mapHeight
+                    )
+                  const geographyName =
+                    typeof geo.properties?.name === 'string'
+                      ? geo.properties.name
+                      : iso3 ?? 'Unknown country'
+
+                  const hoverValue: HoveredCountry = {
+                    label: datum?.label ?? geographyName,
+                    value: datum?.value ?? null,
+                  }
+
+                  return (
+                    <Geography
+                      key={geo.rsmKey}
+                      geography={geo}
+                      fill={
+                        hovered?.label === hoverValue.label &&
+                        datum
+                          ? mapPalette.hover
+                          : getFill(
+                              datum?.value ?? 0,
+                              maximum,
+                              mapPalette.shades,
+                              mapPalette.empty
+                            )
+                      }
+                      stroke={mapPalette.border}
+                      strokeWidth={view === 'europe' ? 0.4 : 0.55}
+                      strokeLinejoin={view === 'europe' ? 'round' : undefined}
+                      tabIndex={focusable ? 0 : -1}
+                      aria-label={
+                        focusable && datum
+                          ? `${datum.label}: ${formatValue(datum.value)}`
+                          : undefined
+                      }
+                      onMouseEnter={() =>
+                        setHovered(hoverValue)
+                      }
+                      onMouseLeave={() =>
+                        setHovered(null)
+                      }
+                      onFocus={() =>
+                        setHovered(hoverValue)
+                      }
+                      onBlur={() => setHovered(null)}
+                    />
                   )
-                const geographyName =
-                  typeof geo.properties?.name === 'string'
-                    ? geo.properties.name
-                    : iso3 ?? 'Unknown country'
-
-                const hoverValue: HoveredCountry = {
-                  label: datum?.label ?? geographyName,
-                  value: datum?.value ?? null,
-                }
-
-                return (
-                  <Geography
-                    key={geo.rsmKey}
-                    geography={geo}
-                    fill={
-                      hovered?.label === hoverValue.label &&
-                      datum
-                        ? mapPalette.hover
-                        : getFill(
-                            datum?.value ?? 0,
-                            maximum,
-                            mapPalette.shades,
-                            mapPalette.empty
-                          )
-                    }
-                    stroke={mapPalette.border}
-                    strokeWidth={view === 'europe' ? 0.4 : 0.55}
-                    strokeLinejoin={view === 'europe' ? 'round' : undefined}
-                    tabIndex={focusable ? 0 : -1}
-                    aria-label={
-                      focusable && datum
-                        ? `${datum.label}: ${formatValue(datum.value)}`
-                        : undefined
-                    }
-                    onMouseEnter={() =>
-                      setHovered(hoverValue)
-                    }
-                    onMouseLeave={() =>
-                      setHovered(null)
-                    }
-                    onFocus={() =>
-                      setHovered(hoverValue)
-                    }
-                    onBlur={() => setHovered(null)}
-                  />
-                )
-              })
-            }
-          </Geographies>
+                })
+              }
+            </Geographies>
+          )}
         </ComposableMap>
 
         {hovered && (

@@ -24,7 +24,7 @@
     "check:public-contract": "node --env-file=.env.local scripts/check-public-contract.mjs"
   },
   "dependencies": {
-    "@bgonzalezbustamante/catholic-calendar": "0.1.0-beta.2",
+    "@bgonzalezbustamante/catholic-calendar": "0.2.0-beta.1",
     "@fortawesome/fontawesome-svg-core": "7.3.1",
     "@fortawesome/free-brands-svg-icons": "7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
@@ -34,7 +34,7 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-simple-maps": "5.0.5",
+    "react-simple-maps": "5.1.0",
     "sharp": "0.35.6",
     "world-atlas": "2.0.2"
   },
