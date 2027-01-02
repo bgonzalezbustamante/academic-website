@@ -5,6 +5,7 @@ import SoftwareCard from '@/components/software-card'
 import SoftwareStagePill, {
   SOFTWARE_DEVELOPMENT_STAGES,
 } from '@/components/software-stage-pill'
+import { SOFTWARE_SETTINGS } from '@/content/software'
 import { listPublicSoftware } from '@/lib/software'
 import type { PublicSoftwareItem } from '@/types/public'
 
@@ -15,6 +16,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/software',
   },
+  ...(SOFTWARE_SETTINGS.listed
+    ? {}
+    : { robots: { index: false, follow: true } }),
 }
 
 export const revalidate = 300

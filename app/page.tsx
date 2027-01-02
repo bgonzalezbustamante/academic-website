@@ -20,6 +20,7 @@ import ResearchPracticeCards from '@/components/research-practice-cards'
 import SitePopulationProgress from '@/components/site-population-progress'
 import { imageAssets } from '@/content/image-assets.generated'
 import { siteProfile } from '@/content/site'
+import { SOFTWARE_SETTINGS } from '@/content/software'
 import { listPublicConferencePresentations } from '@/lib/conferences'
 import { listPublicPapers } from '@/lib/publications'
 import {
@@ -197,13 +198,15 @@ export default async function HomePage() {
                   <FontAwesomeIcon icon={faRoute} aria-hidden="true" />
                   Academic trajectory
                 </Link>
-                <Link
-                  className="bio-profile-link"
-                  href="/software"
-                >
-                  <FontAwesomeIcon icon={faCode} aria-hidden="true" />
-                  Software ecosystem
-                </Link>
+                {SOFTWARE_SETTINGS.listed && (
+                  <Link
+                    className="bio-profile-link"
+                    href="/software"
+                  >
+                    <FontAwesomeIcon icon={faCode} aria-hidden="true" />
+                    Software ecosystem
+                  </Link>
+                )}
               </div>
             </div>
           </div>

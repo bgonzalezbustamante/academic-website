@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { SOFTWARE_SETTINGS } from '@/content/software'
 import { isForthcomingPublicationDate } from '@/lib/publication-dates'
 import { listPublicPapers } from '@/lib/publications'
 import { listPublicProjects } from '@/lib/projects'
@@ -13,7 +14,7 @@ const STATIC_PATHS = [
   '/publications/profile',
   '/publications/coauthorship',
   '/projects',
-  '/software',
+  ...(SOFTWARE_SETTINGS.listed ? ['/software'] : []),
   '/paintings',
   '/weekly-timeline',
   '/conferences',
@@ -22,7 +23,7 @@ const STATIC_PATHS = [
   '/dora',
   '/credit',
   '/release-notes',
-] as const
+]
 
 // lastModified is given only where the data dates the content: a paper's
 // publication date, and for a project or /publications the latest past date
