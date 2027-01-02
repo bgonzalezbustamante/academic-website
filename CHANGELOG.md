@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased — v6.1.3 "Calm Orbit"
+## v6.1.3 "Calm Orbit" (2 Jan 2027)
 
 Calm Orbit is a patch release. It ports three fixes to the Weekly timeline, stops every page from downloading the 404 illustration, paginates the Release Notes and applies the open dependency and security updates.
 
